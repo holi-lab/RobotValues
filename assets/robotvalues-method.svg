@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="title desc">
+  <title id="title">RobotValues method pipeline</title>
+  <desc id="desc">Pipeline from value taxonomy and robot scenarios to model decisions, embodied rollouts, and value evaluation.</desc>
+  <rect width="1040" height="620" fill="#ffffff"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="60" y="70" font-size="34" font-weight="800" fill="#172033">Method Pipeline</text>
+    <text x="60" y="108" font-size="18" fill="#667085">Build value-grounded robot tasks and measure behavior under competing objectives.</text>
+
+    <g transform="translate(72 170)">
+      <rect width="210" height="120" rx="18" fill="#e8f1ff" stroke="#7da4e8" stroke-width="2"/>
+      <text x="105" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#1d4f91">1. Values</text>
+      <text x="105" y="80" text-anchor="middle" font-size="15" fill="#475467">Human value taxonomy</text>
+    </g>
+    <g transform="translate(315 170)">
+      <rect width="210" height="120" rx="18" fill="#e9f8f1" stroke="#60b892" stroke-width="2"/>
+      <text x="105" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#166046">2. Scenarios</text>
+      <text x="105" y="80" text-anchor="middle" font-size="15" fill="#475467">Embodied dilemmas</text>
+    </g>
+    <g transform="translate(558 170)">
+      <rect width="210" height="120" rx="18" fill="#fff4df" stroke="#dfaa50" stroke-width="2"/>
+      <text x="105" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#87540e">3. Policies</text>
+      <text x="105" y="80" text-anchor="middle" font-size="15" fill="#475467">Robot choices and plans</text>
+    </g>
+    <g transform="translate(801 170)">
+      <rect width="170" height="120" rx="18" fill="#f1ecff" stroke="#9b83db" stroke-width="2"/>
+      <text x="85" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#563c9a">4. Scores</text>
+      <text x="85" y="80" text-anchor="middle" font-size="15" fill="#475467">Value alignment</text>
+    </g>
+
+    <path d="M282 230 H315 M525 230 H558 M768 230 H801" stroke="#667085" stroke-width="4" stroke-linecap="round"/>
+    <path d="M300 216 L315 230 L300 244 M543 216 L558 230 L543 244 M786 216 L801 230 L786 244" fill="none" stroke="#667085" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="72" y="380" width="899" height="120" rx="22" fill="#f8fafc" stroke="#d8dee8" stroke-width="2"/>
+    <text x="112" y="430" font-size="21" font-weight="800" fill="#172033">Evaluation loop</text>
+    <text x="112" y="466" font-size="17" fill="#475467">Compare robot actions against value-sensitive rubrics, conflict cases, and human preference annotations.</text>
+    <path d="M840 380 C920 326 920 278 860 247" fill="none" stroke="#2e7d70" stroke-width="5" stroke-linecap="round"/>
+    <path d="M861 267 L860 247 L879 255" fill="none" stroke="#2e7d70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
