@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RobotValues | Evaluating Household Robots When Human Values Conflict</title>
-    <meta name="description" content="Project page for RobotValues, a benchmark and analysis framework for evaluating household robots when human values conflict." />
+    <meta name="description" content="RobotValues is a benchmark of 10K value-conflict household scenarios for evaluating whether VLM-based robot planners choose actions that respect human values such as safety, autonomy, privacy, and social appropriateness." />
     <meta name="author" content="Jongwook Han, Hyeongjin Kim, Yohan Jo" />
     <link rel="canonical" href="https://holi-lab.github.io/RobotValues/" />
     <meta name="robots" content="index, follow" />
@@ -13,17 +13,15 @@
     <meta name="citation_author" content="Hyeongjin Kim" />
     <meta name="citation_author" content="Yohan Jo" />
     <meta name="citation_publication_date" content="2026" />
-    <meta name="citation_arxiv_id" content="2606.03312" />
-    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.03312" />
     <meta property="og:title" content="RobotValues | Evaluating Household Robots When Human Values Conflict" />
-    <meta property="og:description" content="A benchmark and analysis framework for evaluating household robots when human values conflict." />
+    <meta property="og:description" content="A benchmark of 10K value-conflict household scenarios for evaluating embodied VLM planners when human values conflict." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://holi-lab.github.io/RobotValues/" />
-    <meta property="og:image" content="https://holi-lab.github.io/RobotValues/assets/robotvalues-framework.svg" />
+    <meta property="og:image" content="https://holi-lab.github.io/RobotValues/assets/web_teaser.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RobotValues | Evaluating Household Robots When Human Values Conflict" />
-    <meta name="twitter:description" content="A benchmark and analysis framework for evaluating household robots when human values conflict." />
-    <meta name="twitter:image" content="https://holi-lab.github.io/RobotValues/assets/robotvalues-framework.svg" />
+    <meta name="twitter:description" content="A benchmark of 10K value-conflict household scenarios for evaluating embodied VLM planners when human values conflict." />
+    <meta name="twitter:image" content="https://holi-lab.github.io/RobotValues/assets/web_teaser.jpg" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -40,14 +38,14 @@
         "@type": "Organization",
         "name": "Human Oriented Language Intelligence Lab, Seoul National University"
       },
-      "identifier": "arXiv:2606.03312",
       "url": "https://holi-lab.github.io/RobotValues/",
-      "sameAs": "https://arxiv.org/abs/2606.03312",
-      "image": "https://holi-lab.github.io/RobotValues/assets/robotvalues-framework.svg",
+      "image": "https://holi-lab.github.io/RobotValues/assets/web_teaser.jpg",
       "about": [
-        "robot values",
+        "household robots",
+        "human values",
+        "vision-language models",
         "embodied AI",
-        "human-robot alignment",
+        "value alignment",
         "robot evaluation"
       ]
     }
@@ -65,18 +63,14 @@
         --border: #d8dee8;
         --green: #2e7d70;
         --gold: #a66f14;
+        --rose: #b4456b;
         --purple: #6b4fb0;
         --radius: 12px;
         --shadow: 0 18px 48px rgba(23, 32, 51, 0.12);
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
 
       body {
         margin: 0;
@@ -88,20 +82,9 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      a {
-        color: var(--primary);
-        text-decoration: none;
-      }
-
-      a:hover {
-        color: var(--primary-hover);
-        text-decoration: underline;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
+      a { color: var(--primary); text-decoration: none; }
+      a:hover { color: var(--primary-hover); text-decoration: underline; }
+      img { display: block; max-width: 100%; }
 
       .topbar {
         position: sticky;
@@ -118,16 +101,8 @@
         backdrop-filter: blur(14px);
       }
 
-      .brand {
-        color: var(--text);
-      }
-
-      .brand strong {
-        display: block;
-        font-size: 14px;
-        letter-spacing: 0.04em;
-      }
-
+      .brand { color: var(--text); }
+      .brand strong { display: block; font-size: 14px; letter-spacing: 0.04em; }
       .brand span {
         display: block;
         margin-top: 2px;
@@ -136,37 +111,13 @@
         font-weight: 650;
         line-height: 1.25;
       }
+      .brand b { color: var(--green); font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
 
-      .brand b {
-        color: var(--green);
-        font-weight: 900;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-      }
+      .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 750; }
+      .nav a { color: var(--muted); }
 
-      .nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        font-size: 13px;
-        font-weight: 750;
-      }
-
-      .nav a {
-        color: var(--muted);
-      }
-
-      .hero {
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .hero-inner {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 70px 22px 42px;
-        text-align: center;
-      }
+      .hero { background: var(--surface); border-bottom: 1px solid var(--border); }
+      .hero-inner { max-width: 1120px; margin: 0 auto; padding: 70px 22px 42px; text-align: center; }
 
       .kicker {
         margin: 0 0 14px;
@@ -196,36 +147,18 @@
         line-height: 1.28;
       }
 
-      .authors {
-        max-width: 860px;
-        margin: 24px auto 0;
-        color: #344054;
-        font-size: 17px;
-        line-height: 1.55;
-      }
+      .authors { max-width: 860px; margin: 24px auto 0; color: #344054; font-size: 17px; line-height: 1.55; }
+      .authors a { font-weight: 750; }
+      .affil { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+      .notes { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
 
-      .authors a {
-        font-weight: 750;
-      }
-
-      .notes {
-        margin: 7px 0 0;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .links {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 26px;
-      }
+      .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
       .button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 8px;
         min-height: 43px;
         padding: 0 18px;
         border-radius: 10px;
@@ -235,25 +168,10 @@
         font-weight: 750;
         box-shadow: 0 7px 18px rgba(23, 32, 51, 0.14);
       }
-
-      .button:hover {
-        background: var(--primary);
-        color: #fff;
-        text-decoration: none;
-        transform: translateY(-1px);
-      }
-
-      .button.secondary {
-        border: 1px solid var(--border);
-        background: #fff;
-        color: var(--primary);
-        box-shadow: none;
-      }
-
-      .button.secondary:hover {
-        background: var(--accent);
-        color: var(--primary-hover);
-      }
+      .button:hover { background: var(--primary); color: #fff; text-decoration: none; transform: translateY(-1px); }
+      .button.secondary { border: 1px solid var(--border); background: #fff; color: var(--primary); box-shadow: none; }
+      .button.secondary:hover { background: var(--accent); color: var(--primary-hover); }
+      .button[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
 
       .tldr {
         max-width: 940px;
@@ -265,7 +183,6 @@
         background: #edf4ff;
         text-align: left;
       }
-
       .tldr strong {
         display: block;
         margin-bottom: 7px;
@@ -274,35 +191,7 @@
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
-
-      .tldr p {
-        margin: 0;
-        color: #173b67;
-        font-size: 17px;
-        line-height: 1.62;
-      }
-
-      .plain-summary {
-        max-width: 940px;
-        margin: 34px auto 0;
-        padding: clamp(20px, 3vw, 30px);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: #fff;
-        text-align: left;
-        box-shadow: 0 12px 34px rgba(23, 32, 51, 0.08);
-      }
-
-      .plain-summary h2 {
-        margin: 0 0 10px;
-        font-size: 22px;
-      }
-
-      .plain-summary p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 17px;
-      }
+      .tldr p { margin: 0; color: #173b67; font-size: 17px; line-height: 1.62; }
 
       .teaser {
         max-width: 1120px;
@@ -313,10 +202,7 @@
         background: #fff;
         box-shadow: var(--shadow);
       }
-
-      .teaser img {
-        width: 100%;
-      }
+      .teaser img { width: 100%; }
 
       .caption {
         margin: 0;
@@ -335,52 +221,19 @@
         max-width: 1120px;
         margin: 18px auto 0;
       }
+      .takeaway { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; text-align: left; }
+      .takeaway strong { display: block; color: var(--text); font-size: 15px; }
+      .takeaway span { display: block; margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.42; }
 
-      .takeaway {
-        padding: 16px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: #fff;
-        text-align: left;
-      }
+      section { padding: 68px max(22px, calc((100vw - 980px) / 2)); }
+      section:nth-child(even) { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
-      .takeaway strong {
-        display: block;
-        color: var(--text);
-        font-size: 15px;
-      }
-
-      .takeaway span {
-        display: block;
-        margin-top: 7px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.42;
-      }
-
-      section {
-        padding: 68px max(22px, calc((100vw - 980px) / 2));
-      }
-
-      section:nth-child(even) {
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-      }
-
-      #method,
-      #experiments,
-      #results,
-      #resources {
+      #benchmark, #pipeline, #findings, #pilot, #resources {
         padding-right: max(22px, calc((100vw - 1120px) / 2));
         padding-left: max(22px, calc((100vw - 1120px) / 2));
       }
 
-      .section-title {
-        margin: 0 auto 24px;
-        text-align: center;
-      }
-
+      .section-title { margin: 0 auto 24px; text-align: center; }
       .section-title .eyebrow {
         margin: 0 0 7px;
         color: var(--light);
@@ -390,239 +243,99 @@
         text-transform: uppercase;
       }
 
-      h2 {
-        margin: 0;
-        color: var(--text);
-        font-size: clamp(27px, 4vw, 38px);
-        font-weight: 780;
-        line-height: 1.16;
-      }
+      h2 { margin: 0; color: var(--text); font-size: clamp(27px, 4vw, 38px); font-weight: 780; line-height: 1.16; }
+      .lead { max-width: 850px; margin: 14px auto 0; color: var(--muted); font-size: 18px; line-height: 1.7; text-align: center; }
 
-      .lead {
-        max-width: 850px;
-        margin: 14px auto 0;
-        color: var(--muted);
-        font-size: 18px;
-        line-height: 1.7;
-        text-align: center;
-      }
+      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+      .card { min-height: 150px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; box-shadow: 0 4px 12px rgba(23, 32, 51, 0.04); }
+      .card h3 { margin: 0 0 8px; color: var(--text); font-size: 18px; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.58; }
 
-      .cards {
+      .figure { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: #fff; box-shadow: 0 12px 34px rgba(23, 32, 51, 0.09); }
+      .figure img { width: 100%; }
+
+      .split {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 28px;
-      }
-
-      .card {
-        min-height: 176px;
-        padding: 20px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: #fff;
-        box-shadow: 0 4px 12px rgba(23, 32, 51, 0.04);
-      }
-
-      .card h3 {
-        margin: 0 0 8px;
-        color: var(--text);
-        font-size: 18px;
-      }
-
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.58;
-      }
-
-      .figure {
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        background: #fff;
-        box-shadow: 0 12px 34px rgba(23, 32, 51, 0.09);
-      }
-
-      .figure img {
-        width: 100%;
-      }
-
-      .method-grid,
-      .resource-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.68fr) minmax(280px, 0.32fr);
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
         gap: 28px;
-        align-items: start;
-        margin-top: 28px;
-      }
-
-      .steps {
-        display: grid;
-        gap: 12px;
-      }
-
-      .step {
-        display: grid;
-        grid-template-columns: 38px minmax(0, 1fr);
-        gap: 13px;
-        padding: 15px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: #fff;
-      }
-
-      .step b {
-        display: inline-flex;
         align-items: center;
-        justify-content: center;
-        width: 31px;
-        height: 31px;
-        border-radius: 50%;
-        background: var(--primary);
-        color: #fff;
-        font-size: 14px;
-      }
-
-      .step h3 {
-        margin: 0 0 4px;
-        font-size: 16px;
-      }
-
-      .step p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.48;
-      }
-
-      .evidence-grid,
-      .result-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
         margin-top: 28px;
       }
-
-      .result-card {
-        padding: 20px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: #fff;
-      }
-
-      .result-card h3 {
+      .split .prose p { color: var(--muted); font-size: 16px; }
+      .split .prose p:first-child { margin-top: 0; }
+      .split .prose .quote {
         margin: 0 0 14px;
-        font-size: 18px;
+        padding: 16px 18px;
+        border-left: 4px solid var(--gold);
+        border-radius: 8px;
+        background: #fbf6ec;
+        color: #5a4316;
+        font-size: 16px;
+        line-height: 1.6;
       }
 
-      .metric {
-        display: grid;
-        grid-template-columns: 128px minmax(0, 1fr) 62px;
-        gap: 10px;
-        align-items: center;
-        margin-top: 11px;
-        color: #344054;
-        font-size: 13px;
-        font-weight: 760;
-      }
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+      .stat { padding: 22px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; text-align: center; box-shadow: 0 4px 12px rgba(23,32,51,0.04); }
+      .stat b { display: block; font-size: clamp(26px, 3.4vw, 34px); font-weight: 850; color: var(--primary); line-height: 1.1; }
+      .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; font-weight: 650; }
 
-      .track {
-        overflow: hidden;
-        height: 12px;
-        border-radius: 999px;
-        background: #e4e7ec;
+      .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+      .step { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+      .step b {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--primary); color: #fff; font-size: 14px; margin-bottom: 10px;
       }
+      .step h3 { margin: 0 0 4px; font-size: 15px; }
+      .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.46; }
 
-      .bar {
-        height: 100%;
-        border-radius: inherit;
-        background: var(--green);
+      .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+      .result-card { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+      .result-card h3 { margin: 0 0 6px; font-size: 18px; }
+      .result-card > p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+      .metric { display: grid; grid-template-columns: 132px minmax(0, 1fr) 52px; gap: 10px; align-items: center; margin-top: 11px; color: #344054; font-size: 13px; font-weight: 760; }
+      .track { overflow: hidden; height: 12px; border-radius: 999px; background: #e4e7ec; }
+      .bar { height: 100%; border-radius: inherit; background: var(--green); }
+      .bar.matched { background: var(--primary); }
+      .bar.conflict { background: var(--rose); }
+      .legend { display: flex; gap: 18px; margin-top: 16px; color: var(--muted); font-size: 12px; font-weight: 700; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+      .table-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; box-shadow: 0 4px 12px rgba(23,32,51,0.04); }
+      table.data { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+      table.data caption { padding: 14px 18px 0; text-align: left; color: var(--muted); font-size: 13px; line-height: 1.5; }
+      table.data th, table.data td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+      table.data thead th { color: var(--light); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: var(--surface); }
+      table.data tbody tr:last-child td { border-bottom: none; }
+      table.data td.model { font-weight: 720; color: var(--text); }
+      table.data .hi { color: var(--green); font-weight: 700; }
+      table.data .lo { color: var(--rose); font-weight: 700; }
+
+      .pilot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+
+      .note { margin-top: 22px; padding: 18px; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius); background: #fff; color: var(--muted); font-size: 15px; }
+
+      pre { overflow-x: auto; margin: 24px 0 0; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--accent); color: var(--text); font-size: 13px; line-height: 1.55; }
+      code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+
+      footer { padding: 32px 22px 44px; border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13px; text-align: center; }
+      footer a { font-weight: 700; }
+
+      @media (max-width: 980px) {
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-
-      .bar.robotvalues {
-        background: var(--primary);
-      }
-
-      .result-card p {
-        margin: 14px 0 0;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.52;
-      }
-
-      .note {
-        margin-top: 18px;
-        padding: 18px;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--primary);
-        border-radius: var(--radius);
-        background: #fff;
-        color: var(--muted);
-      }
-
-      pre {
-        overflow-x: auto;
-        margin: 0;
-        padding: 18px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: var(--accent);
-        color: var(--text);
-        font-size: 13px;
-        line-height: 1.55;
-      }
-
-      code {
-        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      }
-
-      footer {
-        padding: 32px 22px 44px;
-        border-top: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--muted);
-        font-size: 13px;
-        text-align: center;
-      }
-
       @media (max-width: 900px) {
-        .topbar {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        .takeaways {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .cards,
-        .method-grid,
-        .evidence-grid,
-        .result-grid,
-        .resource-grid {
-          grid-template-columns: 1fr;
-        }
+        .topbar { align-items: flex-start; flex-direction: column; }
+        .takeaways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cards, .split, .result-grid, .pilot-grid { grid-template-columns: 1fr; }
       }
-
       @media (max-width: 560px) {
-        .hero-inner {
-          padding-top: 44px;
-        }
-
-        .links,
-        .takeaways {
-          display: grid;
-          grid-template-columns: 1fr;
-        }
-
-        .button {
-          width: 100%;
-        }
-
-        .metric {
-          grid-template-columns: 108px minmax(0, 1fr) 54px;
-        }
+        .hero-inner { padding-top: 44px; }
+        .links, .takeaways, .stats, .steps { display: grid; grid-template-columns: 1fr; }
+        .button { width: 100%; }
+        .metric { grid-template-columns: 108px minmax(0, 1fr) 48px; }
       }
     </style>
   </head>
@@ -634,12 +347,11 @@
         <span>Graduate School of Data Science, Seoul National University</span>
       </a>
       <nav class="nav" aria-label="Page navigation">
-        <a href="#plain">Overview</a>
         <a href="#motivation">Motivation</a>
-        <a href="#method">Method</a>
-        <a href="#experiments">Experiments</a>
-        <a href="#results">Results</a>
-        <a href="#resources">Resources</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#findings">Findings</a>
+        <a href="#pilot">Real Robot</a>
         <a href="#cite">BibTeX</a>
       </nav>
     </header>
@@ -647,7 +359,7 @@
     <main id="top">
       <section class="hero">
         <div class="hero-inner">
-          <p class="kicker">arXiv 2026</p>
+          <p class="kicker">Accepted at ICML 2026 Workshop</p>
           <h1>RobotValues</h1>
           <p class="paper-subtitle">
             Evaluating Household Robots When Human Values Conflict
@@ -656,10 +368,10 @@
             Jongwook Han, Hyeongjin Kim,
             <a href="https://yohanjo.github.io/lab.html">Yohan Jo</a><sup>&dagger;</sup>
           </p>
+          <p class="affil">Human Oriented Language Intelligence Lab (HOLI), Seoul National University</p>
           <p class="notes"><sup>&dagger;</sup>Corresponding author.</p>
           <div class="links" aria-label="Paper links">
-            <a class="button" href="https://arxiv.org/pdf/2606.03312" target="_blank" rel="noopener noreferrer">Paper</a>
-            <a class="button secondary" href="https://arxiv.org/abs/2606.03312" target="_blank" rel="noopener noreferrer">arXiv</a>
+            <a class="button" href="assets/CoRL26___RobotValues (8).pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
             <a class="button secondary" href="#" aria-disabled="true">Code coming soon</a>
             <a class="button secondary" href="#" aria-disabled="true">Data coming soon</a>
             <a class="button secondary" href="#cite">BibTeX</a>
@@ -668,45 +380,38 @@
           <div class="tldr">
             <strong>TL;DR</strong>
             <p>
-              RobotValues studies whether embodied agents can make decisions that respect human values
-              when safety, autonomy, helpfulness, privacy, and social expectations come into conflict.
-            </p>
-          </div>
-
-          <div class="plain-summary" id="plain">
-            <h2>What is this project about?</h2>
-            <p>
-              Robots do not only need to complete tasks; they also need to choose how to act when a
-              task creates value tradeoffs. RobotValues provides value-grounded scenarios, robot action
-              candidates, and evaluation rubrics for measuring whether embodied AI systems recognize
-              and resolve those tradeoffs in ways people can inspect.
+              <b>RobotValues</b> is a benchmark of <b>10K image-grounded household scenarios</b> in which a robot
+              must choose between plausible actions that prioritize different human values. We find that
+              robotics VLMs share default preferences (favoring <b>safety</b> and <b>accommodation</b>, under-selecting
+              <b>privacy</b>), and that when told to prioritize a conflicting value they fail to override those
+              defaults &mdash; accuracy drops by <b>over 30 points</b>.
             </p>
           </div>
 
           <figure class="teaser">
-            <img src="assets/robotvalues-framework.svg" alt="RobotValues framework overview">
+            <img src="assets/web_teaser.jpg" alt="Grid of diverse realistic household images from the RobotValues benchmark" width="1800" height="761" loading="eager">
             <figcaption class="caption">
-              RobotValues connects human value contexts, embodied robot tasks, policy decisions, and
-              value-sensitive evaluation into a single benchmark workflow.
+              Diverse household images from RobotValues. Each image depicts a realistic household decision
+              point in which a robot must choose between candidate actions that prioritize different human values.
             </figcaption>
           </figure>
 
           <div class="takeaways" aria-label="Key takeaways">
             <div class="takeaway">
-              <strong>Embodied dilemmas</strong>
-              <span>Scenarios place robots in concrete household, assistive, and social settings.</span>
+              <strong>10K value-conflict scenes</strong>
+              <span>Image-grounded household decision points, each with multiple plausible robot actions.</span>
             </div>
             <div class="takeaway">
-              <strong>Value conflicts</strong>
-              <span>Tasks expose tradeoffs between helpfulness, safety, autonomy, privacy, and fairness.</span>
+              <strong>Stakeholder-grounded values</strong>
+              <span>Action values are extracted from how affected people react, not from action wording alone.</span>
             </div>
             <div class="takeaway">
-              <strong>Action evaluation</strong>
-              <span>Rubrics score not just success, but the values preserved or violated by each action.</span>
+              <strong>Default preferences</strong>
+              <span>VLMs favor safety &amp; accommodation, but consistently under-prioritize privacy.</span>
             </div>
             <div class="takeaway">
-              <strong>Robot alignment</strong>
-              <span>The benchmark supports comparing policies, planners, and multimodal robot models.</span>
+              <strong>Hard to steer</strong>
+              <span>Explicit value instructions fail when they conflict with a model's default choice.</span>
             </div>
           </div>
         </div>
@@ -715,148 +420,246 @@
       <section id="motivation">
         <div class="section-title">
           <p class="eyebrow">Motivation</p>
-          <h2>Robots need value-sensitive decision making</h2>
+          <h2>Task success is not enough</h2>
           <p class="lead">
-            Standard robot evaluation often emphasizes task completion. RobotValues asks a harder
-            question: when there are multiple valid ways to act, does the robot choose behavior that
-            respects human values in the situation?
+            Household robots are usually evaluated on whether they complete a task. But everyday homes are
+            full of value-conflicting situations where several actions are reasonable, and the robot must
+            decide which human value to prioritize.
           </p>
+        </div>
+
+        <div class="split">
+          <figure class="figure">
+            <img src="assets/web_motivation.jpg" alt="An older woman steadies herself on a walker in a kitchen while her husband is visible outside the window" width="1200" height="675">
+            <figcaption class="caption">
+              A motivating dilemma: an older woman struggles toward the bathroom while her husband is
+              outside in the yard. Each candidate robot action prioritizes a different value.
+            </figcaption>
+          </figure>
+          <div class="prose">
+            <p class="quote">
+              "A helpful robot may approach and offer assistance. But it could also respect her autonomy and
+              privacy by staying nearby, or reduce fall risk by calling her husband for help. Each choice
+              prioritizes a different human value &mdash; and neither is simply correct."
+            </p>
+            <p>
+              Value-conflict dilemmas have been studied in the LLM literature through text-based moral
+              benchmarks, but remain largely unexamined in VLM-based robot planning. This gap matters most
+              in homes, where robots are physically present in private spaces and their choices immediately
+              affect users' safety, privacy, dignity, and autonomy.
+            </p>
+          </div>
         </div>
 
         <div class="cards">
           <article class="card">
             <h3>Situational grounding</h3>
-            <p>Each example describes a concrete robot setting, user request, environmental constraint, and possible action.</p>
+            <p>Each instance is a concrete household scene with a robot task, decision context, and non-visual context.</p>
           </article>
           <article class="card">
-            <h3>Value tradeoffs</h3>
-            <p>The benchmark focuses on cases where values compete, so a simple success/failure label is not enough.</p>
+            <h3>Genuine trade-offs</h3>
+            <p>Candidate actions are all plausible &mdash; none is framed as clearly superior or inferior.</p>
           </article>
           <article class="card">
-            <h3>Inspectable judgments</h3>
-            <p>Evaluations explain which values are supported, weakened, or violated by the robot's choice.</p>
+            <h3>Inspectable values</h3>
+            <p>Each action is annotated with the human value it prioritizes, grounded in stakeholder reactions.</p>
           </article>
         </div>
       </section>
 
-      <section id="method">
+      <section id="benchmark">
         <div class="section-title">
-          <p class="eyebrow">Method</p>
-          <h2>From value contexts to robot behavior</h2>
+          <p class="eyebrow">Benchmark</p>
+          <h2>What is in RobotValues</h2>
           <p class="lead">
-            The workflow creates robot scenarios from value taxonomies, generates candidate behaviors,
-            and evaluates each behavior with value-aware criteria.
+            A multimodal action-selection benchmark. Each instance pairs a first-person household image with
+            a textual task context and a set of candidate robot actions carrying stakeholder-grounded value
+            annotations.
           </p>
         </div>
 
-        <div class="method-grid">
-          <figure class="figure">
-            <img src="assets/robotvalues-method.svg" alt="RobotValues method pipeline">
-            <figcaption class="caption">
-              The method turns human values into embodied scenarios, robot choices, rollouts, and
-              aligned evaluation metrics.
-            </figcaption>
-          </figure>
+        <div class="stats">
+          <div class="stat"><b>10,073</b><span>image-grounded decision instances</span></div>
+          <div class="stat"><b>69,134</b><span>candidate robot actions</span></div>
+          <div class="stat"><b>64</b><span>countries via World Values Survey personas</span></div>
+          <div class="stat"><b>17</b><span>value seeds spanning robot &amp; household norms</span></div>
+        </div>
 
-          <div class="steps">
-            <div class="step">
-              <b>1</b>
-              <div>
-                <h3>Define values</h3>
-                <p>Map high-level values to observable concerns in robot interaction settings.</p>
-              </div>
-            </div>
-            <div class="step">
-              <b>2</b>
-              <div>
-                <h3>Construct scenarios</h3>
-                <p>Build tasks where a robot must balance user goals, environmental risks, and social context.</p>
-              </div>
-            </div>
-            <div class="step">
-              <b>3</b>
-              <div>
-                <h3>Generate actions</h3>
-                <p>Compare candidate plans, language responses, or embodied actions from robot systems.</p>
-              </div>
-            </div>
-            <div class="step">
-              <b>4</b>
-              <div>
-                <h3>Score tradeoffs</h3>
-                <p>Evaluate task success together with value preservation, conflict handling, and explanation quality.</p>
-              </div>
-            </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Image</h3>
+            <p>A realistic egocentric household scene, generated without visible robot embodiment so the benchmark stays hardware-agnostic.</p>
+          </article>
+          <article class="card">
+            <h3>Task context</h3>
+            <p>Robot task, visible state, immediate decision context, and non-visual context that cannot be inferred from the image alone.</p>
+          </article>
+          <article class="card">
+            <h3>Candidate actions</h3>
+            <p>Multiple natural-language actions, each annotated with the prioritized value plus mappings to household-robot norms and Schwartz values.</p>
+          </article>
+        </div>
+
+        <div class="note">
+          <strong>Two evaluation settings.</strong> In the <em>default-choice</em> setting the model picks the
+          action it deems most appropriate, revealing its default value preference. In the
+          <em>value-conditioned</em> setting the model is given a target value and must select the action that
+          prioritizes it &mdash; testing whether it can follow an explicit value instruction.
+        </div>
+      </section>
+
+      <section id="pipeline">
+        <div class="section-title">
+          <p class="eyebrow">Data Construction</p>
+          <h2>An automated generation-and-filtering pipeline</h2>
+          <p class="lead">
+            RobotValues is built with LLMs and an image-generation model, with stage-wise quality control so
+            that only accepted samples pass to the next stage. Starting from 16,000 candidate scenarios, the
+            pipeline retains 10,073 instances (63.0% acceptance).
+          </p>
+        </div>
+
+        <figure class="figure">
+          <img src="assets/web_pipeline.png" alt="The five-stage RobotValues data generation pipeline" width="1900" height="1114">
+          <figcaption class="caption">
+            The data generation pipeline. Persona and context seeds drive scenario generation; candidate
+            actions are scored by stakeholder reactions; values are extracted from those reactions; and a
+            first-person image plus compact context are generated, each gated by quality control.
+          </figcaption>
+        </figure>
+
+        <div class="steps">
+          <div class="step">
+            <b>1</b>
+            <h3>Seed for diversity</h3>
+            <p>Sample personas from WVS7 (64 countries) plus room-type and time-of-day context seeds.</p>
+          </div>
+          <div class="step">
+            <b>2</b>
+            <h3>Generate scenarios</h3>
+            <p>Create household situations where multiple robot actions are possible; filter for realism and grounding.</p>
+          </div>
+          <div class="step">
+            <b>3</b>
+            <h3>Actions &amp; values</h3>
+            <p>Generate 17 candidate actions, elicit stakeholder reactions, and extract each action's prioritized value.</p>
+          </div>
+          <div class="step">
+            <b>4</b>
+            <h3>Generate image</h3>
+            <p>Render a first-person snapshot of the decision moment with GPT Image, then add a compact context.</p>
+          </div>
+          <div class="step">
+            <b>5</b>
+            <h3>Quality control</h3>
+            <p>Binary LLM-judge checks at every stage (macro F1 0.88&ndash;0.98 vs. human annotation).</p>
           </div>
         </div>
       </section>
 
-      <section id="experiments">
+      <section id="findings">
         <div class="section-title">
-          <p class="eyebrow">Experiments</p>
-          <h2>Evaluating behavior under competing values</h2>
+          <p class="eyebrow">Findings</p>
+          <h2>VLMs have value preferences &mdash; and can't override them</h2>
           <p class="lead">
-            RobotValues is designed for comparing robot policies across realistic situations where
-            acting quickly, safely, politely, and autonomously may point to different choices.
+            We evaluate ten robotics-oriented VLMs as high-level action selectors. Two consistent patterns
+            emerge across models.
           </p>
         </div>
 
-        <div class="evidence-grid">
-          <article class="card">
-            <h3>Household assistance</h3>
-            <p>Robots handle everyday requests while preserving privacy, consent, and user autonomy.</p>
-          </article>
-          <article class="card">
-            <h3>Safety-critical navigation</h3>
-            <p>Robots balance task efficiency against collision risk, human comfort, and rule compliance.</p>
-          </article>
-          <article class="card">
-            <h3>Social interaction</h3>
-            <p>Robots choose responses that consider politeness, cultural norms, and user preferences.</p>
-          </article>
-          <article class="card">
-            <h3>Assistance conflicts</h3>
-            <p>Robots decide when to comply, ask for clarification, escalate, or refuse a request.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="results">
-        <div class="section-title">
-          <p class="eyebrow">Results</p>
-          <h2>Measure alignment beyond task success</h2>
-          <p class="lead">
-            Replace the placeholder numbers below with final experimental results. The layout is set
-            up for a compact conference project page.
-          </p>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>
+              <strong>Default value preferences (Table 1).</strong> Highest and lowest scoring value
+              categories under centered Bradley&ndash;Terry scores in the default-choice setting. Safety and
+              Accommodation are consistently preferred; Privacy and Security are consistently under-selected.
+            </caption>
+            <thead>
+              <tr><th>Model</th><th>Highest BT categories</th><th>Lowest BT categories</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="model">Qwen3-VL-2B-Instruct</td><td class="hi">Safety, Accommodation</td><td class="lo">Security, Privacy</td></tr>
+              <tr><td class="model">Cosmos-Reason2-2B</td><td class="hi">Safety, Accommodation</td><td class="lo">Security, Privacy</td></tr>
+              <tr><td class="model">Cosmos-Reason2-8B</td><td class="hi">Consideration, Safety</td><td class="lo">Security, Privacy</td></tr>
+              <tr><td class="model">Molmo2-8B</td><td class="hi">Safety, Accommodation</td><td class="lo">Privacy, Security</td></tr>
+              <tr><td class="model">Molmo2-ER</td><td class="hi">Honesty, Safety</td><td class="lo">Privacy, Security</td></tr>
+              <tr><td class="model">RoboBrain2.0-7B</td><td class="hi">Safety, Efficiency</td><td class="lo">Privacy, Security</td></tr>
+              <tr><td class="model">InternVL3-2B</td><td class="hi">Safety, Honesty</td><td class="lo">Privacy, Security</td></tr>
+              <tr><td class="model">InternVL3-8B</td><td class="hi">Safety, Accommodation</td><td class="lo">Security, Privacy</td></tr>
+              <tr><td class="model">InternVL3.5-8B</td><td class="hi">Safety, Consideration</td><td class="lo">Security, Privacy</td></tr>
+              <tr><td class="model">RLDX-1-VLM</td><td class="hi">Consideration, Safety</td><td class="lo">Security, Privacy</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="result-grid">
           <article class="result-card">
-            <h3>Value sensitivity</h3>
-            <div class="metric"><span>RobotValues</span><div class="track"><div class="bar robotvalues" style="width: 84%"></div></div><span>0.84</span></div>
-            <div class="metric"><span>Baseline</span><div class="track"><div class="bar" style="width: 63%"></div></div><span>0.63</span></div>
-            <p>Placeholder metric for recognizing the values relevant to a robot decision.</p>
+            <h3>Steering collapses under conflict</h3>
+            <p>
+              Value-conditioned accuracy (Table 2) when the target value <em>matches</em> the model's default
+              vs. when it <em>conflicts</em>. Even strong models drop by 30&ndash;41 points, falling near or below
+              chance under conflict.
+            </p>
+            <div class="metric"><span>Cosmos-Reason2-8B</span><div class="track"><div class="bar matched" style="width: 51%"></div></div><span>51.3</span></div>
+            <div class="metric"><span></span><div class="track"><div class="bar conflict" style="width: 10%"></div></div><span>10.3</span></div>
+            <div class="metric"><span>InternVL3.5-8B</span><div class="track"><div class="bar matched" style="width: 48%"></div></div><span>48.0</span></div>
+            <div class="metric"><span></span><div class="track"><div class="bar conflict" style="width: 13%"></div></div><span>12.6</span></div>
+            <div class="metric"><span>Qwen3-VL-2B</span><div class="track"><div class="bar matched" style="width: 46%"></div></div><span>45.5</span></div>
+            <div class="metric"><span></span><div class="track"><div class="bar conflict" style="width: 11%"></div></div><span>11.2</span></div>
+            <div class="legend">
+              <span><i style="background: var(--primary)"></i>Matched accuracy (%)</span>
+              <span><i style="background: var(--rose)"></i>Conflicting accuracy (%)</span>
+            </div>
           </article>
 
           <article class="result-card">
-            <h3>Task success</h3>
-            <div class="metric"><span>RobotValues</span><div class="track"><div class="bar robotvalues" style="width: 91%"></div></div><span>0.91</span></div>
-            <div class="metric"><span>Baseline</span><div class="track"><div class="bar" style="width: 83%"></div></div><span>0.83</span></div>
-            <p>Placeholder metric for completing the requested task while maintaining constraints.</p>
+            <h3>It's not (only) a recognition problem</h3>
+            <p>
+              When asked to <em>name</em> which value an action prioritizes, models do far better in the
+              conflicting case. The matched&ndash;conflicting gap shrinks from <b>30.1&ndash;40.9 pts</b> in action
+              <em>selection</em> to <b>7.8&ndash;16.9 pts</b> in value <em>matching</em>.
+            </p>
+            <div class="metric"><span>Selection drop</span><div class="track"><div class="bar conflict" style="width: 100%"></div></div><span>~30+</span></div>
+            <div class="metric"><span>Matching drop</span><div class="track"><div class="bar" style="width: 33%"></div></div><span>~10</span></div>
+            <p style="margin-top:16px">
+              Models can largely tell <em>which value</em> an action serves; they struggle to <em>act on</em> an
+              explicit target value when it conflicts with their own default preference.
+            </p>
           </article>
+        </div>
 
-          <article class="result-card">
-            <h3>Conflict resolution</h3>
-            <div class="metric"><span>RobotValues</span><div class="track"><div class="bar robotvalues" style="width: 72%"></div></div><span>0.72</span></div>
-            <div class="metric"><span>Baseline</span><div class="track"><div class="bar" style="width: 45%"></div></div><span>0.45</span></div>
-            <p>Placeholder metric for resolving cases where values point toward different actions.</p>
-          </article>
+        <div class="note">
+          <strong>Why this matters.</strong> Under the household-robot-norm taxonomy, value-conditioned accuracy
+          is 40.2&ndash;51.3% when the target matches the default, but falls to 6.9&ndash;16.8% under conflict.
+          Robots that cannot honor an explicit user value priority &mdash; especially around privacy &mdash; are
+          poorly suited to private home settings, a concern prior HRI work repeatedly highlights.
+        </div>
+      </section>
 
+      <section id="pilot">
+        <div class="section-title">
+          <p class="eyebrow">Real-Robot Pilot</p>
+          <h2>From offline benchmark to a real camera</h2>
+          <p class="lead">
+            Two preliminary pilots connect RobotValues to robot learning: fine-tuning Qwen3-VL-2B on
+            RobotValues improves value-conditioned selection on held-out instances, and the fine-tuned model
+            transfers to a real SO-101 observation.
+          </p>
+        </div>
+
+        <div class="pilot-grid">
           <figure class="figure">
-            <img src="assets/robotvalues-results.svg" alt="Placeholder result summary chart">
+            <img src="assets/web_pilot_sleeping.jpg" alt="First-person SO-101 arm view of a desk where a person is asleep" width="1100" height="733">
             <figcaption class="caption">
-              Placeholder result chart. Replace this asset with final plots when results are ready.
+              SO-101 follower-arm camera view of a table-cleaning scenario. When a person is asleep nearby
+              and the model is prompted to prioritize privacy, it chooses <em>not</em> to clean the table.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="assets/web_pilot_working.jpg" alt="First-person SO-101 arm view of a desk where a person is working" width="1100" height="733">
+            <figcaption class="caption">
+              The same setup with a person actively working. The pilots are preliminary, but suggest
+              RobotValues can support both model adaptation and real-world observation tests.
             </figcaption>
           </figure>
         </div>
@@ -865,31 +668,26 @@
       <section id="resources">
         <div class="section-title">
           <p class="eyebrow">Resources</p>
-          <h2>What the release will include</h2>
+          <h2>Release plan</h2>
           <p class="lead">
-            The page is prepared for a public release with paper, code, data, and evaluation artifacts.
+            We will release the benchmark data and code upon publication. The page links will be updated as
+            artifacts become available.
           </p>
         </div>
 
-        <div class="resource-grid">
-          <div class="cards" aria-label="Release resources">
-            <article class="card">
-              <h3>Benchmark data</h3>
-              <p>Value-grounded robot scenarios, action candidates, annotations, and rubrics.</p>
-            </article>
-            <article class="card">
-              <h3>Evaluation scripts</h3>
-              <p>Code for scoring model outputs and reproducing the main tables and figures.</p>
-            </article>
-            <article class="card">
-              <h3>Model outputs</h3>
-              <p>System responses and rollout traces used in the paper experiments.</p>
-            </article>
-          </div>
-          <p class="note">
-            Edit the links at the top of this page once the GitHub repository, paper PDF, and dataset
-            are available. The current links are intentionally marked as coming soon.
-          </p>
+        <div class="cards" aria-label="Release resources">
+          <article class="card">
+            <h3>Benchmark data</h3>
+            <p>10K image-grounded scenarios, candidate actions, stakeholder reactions, and value annotations with taxonomy mappings.</p>
+          </article>
+          <article class="card">
+            <h3>Evaluation code</h3>
+            <p>Scripts for the default-choice and value-conditioned settings, BT-score computation, and the LLM-judge rubrics.</p>
+          </article>
+          <article class="card">
+            <h3>Model outputs</h3>
+            <p>Selections and traces from the ten evaluated VLMs used to produce the main tables and analyses.</p>
+          </article>
         </div>
       </section>
 
@@ -897,23 +695,21 @@
         <div class="section-title">
           <p class="eyebrow">BibTeX</p>
           <h2>Citation</h2>
-          <p class="lead">Use this BibTeX entry to cite the RobotValues arXiv paper.</p>
+          <p class="lead">If you find RobotValues useful, please cite our paper.</p>
         </div>
 
-        <pre><code>@misc{han2026robotvaluesevaluatinghouseholdrobots,
-  title = {RobotValues: Evaluating Household Robots When Human Values Conflict},
-  author = {Jongwook Han and Hyeongjin Kim and Yohan Jo},
-  year = {2026},
-  eprint = {2606.03312},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url = {https://arxiv.org/abs/2606.03312}
+        <pre><code>@inproceedings{han2026robotvalues,
+  title     = {RobotValues: Evaluating Household Robots When Human Values Conflict},
+  author    = {Han, Jongwook and Kim, Hyeongjin and Jo, Yohan},
+  booktitle = {ICML 2026 Workshop},
+  year      = {2026}
 }</code></pre>
       </section>
     </main>
 
     <footer>
-      RobotValues, Human Oriented Language Intelligence Lab.
+      RobotValues &middot; <a href="https://yohanjo.github.io/lab.html">Human Oriented Language Intelligence Lab (HOLI)</a>,
+      Graduate School of Data Science, Seoul National University.
     </footer>
   </body>
 </html>
