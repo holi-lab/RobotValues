@@ -176,6 +176,10 @@ aside img{width:100%;border-radius:10px}
  #comparison{padding:16px}
  #bt>div{grid-template-columns:125px 1fr 41px;font-size:.86rem}
 }
+@media(max-width:500px){
+ .links{display:grid;grid-template-columns:repeat(2,max-content)}
+ .links a{justify-content:center}
+}
 @media(max-width:380px){
  .links a{padding:8px}
  .controls label{display:grid}

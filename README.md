@@ -6,7 +6,7 @@
 
 Seoul National University
 
-[**Project Page**](https://holi-lab.github.io/RobotValues/) · [**Paper**](https://arxiv.org/pdf/2606.03312) · [**arXiv**](https://arxiv.org/abs/2606.03312)
+[**Project Page**](https://holi-lab.github.io/RobotValues/) · [**Paper**](https://arxiv.org/pdf/2606.03312) · [**arXiv**](https://arxiv.org/abs/2606.03312) · [**Dataset**](https://huggingface.co/datasets/holi-lab/RobotValues)
 
 ## Overview
 
@@ -14,7 +14,7 @@ RobotValues is a benchmark for evaluating how household robots make decisions wh
 
 ## Data and Code
 
-We will soon release the benchmark data and code.
+The [RobotValues dataset](https://huggingface.co/datasets/holi-lab/RobotValues) is available on Hugging Face. We will release the code soon.
 
 ## Citation
 
